@@ -1,0 +1,1 @@
+I think following the big AML fines, digital banks will simply close down or freeze accounts very quickly as a matter of course in order to stay safe. The result is that a lot of normal customers end up with no money for weeks with absolutely no explanation at all, even though the bank's response time will be perfectly normal.
