@@ -1,0 +1,9 @@
+rows: 19836189
+main: 54359
+funds: 18162
+funds_timely: 17992
+funds_money_relief: 2820
+older: 4515
+service: 4772
+main_timely: 53835
+n26_rows: 27

@@ -1,0 +1,8 @@
+CFPB public API check, run 2026-12-12T21:34:36Z
+main: 54359 2026-12-12T12:00:00-05:00
+funds: 18162 2026-12-12T12:00:00-05:00
+funds timely=Yes: 17992 2026-12-12T12:00:00-05:00
+funds monetary relief: 2820 2026-12-12T12:00:00-05:00
+older american: 3576 2026-12-12T12:00:00-05:00
+servicemember: 3833 2026-12-12T12:00:00-05:00
+whole db: 19836189
