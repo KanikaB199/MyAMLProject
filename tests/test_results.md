@@ -12,3 +12,5 @@
 My own calculator check of the expected answers for tests 2 and 3, from the counts in data/summary.json:
 - Test 2: 17,992 on-time ÷ 18,162 = 0.9906, so 99.1%. Screenshot: `my_calculator_test2_on_time_rate.png`.
 - Test 3: 190 with money given back ÷ 2,375 = 0.08, so 8.0%. Screenshot: `my_calculator_test3_money_back.png`.
+
+Real-phone check, 17 Dec 2026: I opened the live decision view (https://kanikab199.github.io/MyAMLProject/app.html) on my own phone. It loads with the background, navigation and figures, and the text fits the screen. Screenshot: `app_on_my_phone.png`.
