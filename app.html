@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Closed-account review route: decision view</title>
+<style>
+  :root { --ink:#16202c; --muted:#3f4a57; --line:#dfe4ea; --card:rgba(255,255,255,.70); --accent:#1d4f91; --accent2:#2f7a6b; --warn:#9a4b00; --ok:#1d6b3a; --navy:#0e1f35; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", sans-serif; color:var(--ink); line-height:1.55; font-size:17px; background:var(--navy); }
+  /* background photo on a fixed layer (works on phones, where background-attachment:fixed does not) */
+  body::before { content:""; position:fixed; inset:0; z-index:-2; background:url("assets/background.jpg") center/cover no-repeat; }
+  body::after { content:""; position:fixed; inset:0; z-index:-1; background:linear-gradient(180deg, rgba(14,31,53,.78) 0%, rgba(14,31,53,.62) 45%, rgba(14,31,53,.82) 100%); }
+  body.big { font-size:21px; }
+  .topbar { position:sticky; top:0; z-index:10; background:rgba(14,31,53,.88); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); border-bottom:1px solid rgba(255,255,255,.12); }
+  .topbar .in { max-width:1000px; margin:0 auto; padding:10px 16px; display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; }
+  .brand { color:#fff; font-weight:700; letter-spacing:.2px; margin-right:auto; }
+  .pill { display:inline-block; font-size:.72em; font-weight:700; letter-spacing:.6px; text-transform:uppercase; padding:2px 8px; border-radius:20px; background:#f3c969; color:#3b2a00; margin-left:6px; vertical-align:middle; }
+  .topbar nav a { color:#dbe6f3; text-decoration:none; font-size:.9em; margin-right:12px; }
+  .topbar nav a:hover, .topbar nav a:focus { color:#fff; text-decoration:underline; }
+  header.hero { max-width:1000px; margin:0 auto; padding:44px 16px 18px; color:#fff; }
+  header.hero h1 { font-size:2.1em; line-height:1.18; margin:.25em 0 .35em; max-width:820px; text-shadow:0 2px 12px rgba(0,0,0,.35); }
+  header.hero .lede { color:#e3ebf5; max-width:780px; font-size:1.02em; }
+  header.hero .lede code { color:#fff; background:rgba(255,255,255,.14); padding:0 4px; border-radius:4px; }
+  .kicker { text-transform:uppercase; letter-spacing:1.2px; font-size:.78em; color:#f3c969; font-weight:700; }
+  main, footer { max-width:1000px; margin:0 auto; padding:0 16px 16px; }
+  .banner { background:#fff7e8; border:1px solid #f0c48a; border-left:5px solid #e0a43a; border-radius:10px; padding:10px 14px; font-size:.92em; color:#3d2c0c; }
+  header.hero .banner { margin-top:16px; }
+  h2 { font-size:1.3em; margin:0 0 .5em; color:var(--navy); }
+  h3 { font-size:1.05em; margin:1.1em 0 .35em; color:var(--navy); }
+  .card { background:var(--card); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); border:1px solid rgba(255,255,255,.55); border-radius:14px; padding:22px; margin:18px 0; box-shadow:0 10px 30px rgba(5,15,30,.28); }
+  .card > h2 { padding-bottom:8px; border-bottom:2px solid #e9eef4; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap:12px; }
+  .stat { background:rgba(255,255,255,.55); border:1px solid var(--line); border-top:4px solid var(--accent); border-radius:10px; padding:14px; }
+  .stat .num { font-size:2em; font-weight:800; line-height:1.1; color:var(--navy); font-variant-numeric:tabular-nums; }
+  .stat .lab { color:var(--muted); font-size:.9em; margin-top:4px; }
+  .tag { display:inline-block; font-size:.72em; font-weight:700; padding:1px 8px; border-radius:10px; border:1px solid currentColor; margin-left:4px; vertical-align:middle; background:#fff; }
+  .claimed { color:#7a3e9d; } .observed { color:var(--accent); } .inferred { color:var(--warn); } .simulated { color:#b00020; }
+  .src { font-size:.82em; color:var(--muted); background:rgba(242,245,248,.6); border-left:3px solid #b8c4d2; border-radius:6px; padding:8px 10px; margin-top:12px; word-break:break-word; }
+  .src code { font-size:.95em; }
+  table { width:100%; border-collapse:collapse; font-size:.92em; background:rgba(255,255,255,.5); }
+  th, td { text-align:left; padding:7px 9px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:rgba(230,236,244,.8); color:var(--navy); }
+  tr:nth-child(even) td { background:rgba(255,255,255,.35); }
+  td.n, th.n { text-align:right; font-variant-numeric: tabular-nums; }
+  .table-wrap { overflow-x:auto; margin-top:10px; }
+  .seg button, .btn { font:inherit; font-size:.92em; padding:8px 14px; border-radius:999px; border:1px solid var(--accent); background:rgba(255,255,255,.75); color:var(--accent); cursor:pointer; margin:3px 4px 3px 0; }
+  .seg button:hover, .btn:hover { background:#eef3fa; }
+  .seg button[aria-pressed="true"], .btn.primary { background:var(--accent); color:#fff; }
+  .btn.light { background:rgba(255,255,255,.12); color:#fff; border-color:rgba(255,255,255,.55); }
+  .btn.light[aria-pressed="true"] { background:#fff; color:var(--navy); }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:3px solid #f3c969; outline-offset:2px; }
+  .bars { display:flex; align-items:flex-end; gap:6px; height:180px; padding-top:10px; border-bottom:1px solid var(--line); }
+  .bar { flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; }
+  .bar span.b { width:100%; background:linear-gradient(180deg, #3a72bd, var(--accent)); border-radius:4px 4px 0 0; }
+  .bar span.v { font-size:.7em; color:var(--muted); }
+  .xl { display:flex; gap:6px; } .xl span { flex:1; text-align:center; font-size:.72em; color:var(--muted); }
+  label { display:block; font-weight:600; margin:12px 0 4px; }
+  input[type=text], textarea, select { width:100%; font:inherit; padding:9px 10px; border:1px solid #aab3bd; border-radius:8px; background:rgba(255,255,255,.85); }
+  textarea { min-height:100px; }
+  .checks label { font-weight:400; display:inline-flex; align-items:center; gap:6px; margin-right:14px; }
+  .timeline { list-style:none; padding:0; margin:10px 0; }
+  .timeline li { border-left:4px solid var(--line); padding:7px 12px; margin:0; }
+  .timeline li.done { border-color:var(--ok); }
+  .timeline li.now { border-color:var(--accent); background:rgba(238,244,251,.7); }
+  .timeline li.late { border-color:#b00020; background:#fdecee; }
+  .ref { font-family: ui-monospace, Menlo, Consolas, monospace; font-size:1.2em; font-weight:700; }
+  blockquote { margin:10px 0; padding:8px 14px; border-left:4px solid #b79bd0; background:rgba(250,247,252,.6); border-radius:0 8px 8px 0; font-style:italic; }
+  blockquote .quiet { font-style:normal; }
+  .quiet { color:var(--muted); font-size:.9em; }
+  .decision { border:2px solid var(--accent); border-top:6px solid var(--accent); }
+  details summary { cursor:pointer; color:var(--accent); font-weight:600; margin-top:8px; }
+  footer { color:#d5dfeb; font-size:.88em; padding-bottom:30px; }
+  footer a { color:#fff; }
+  footer code { color:#fff; }
+  @media (max-width:520px) {
+    body { font-size:16px; } header.hero { padding-top:26px; } header.hero h1 { font-size:1.45em; }
+    .card { padding:16px; border-radius:12px; } .stat .num { font-size:1.6em; } .bar span.v { display:none; }
+    .topbar nav { width:100%; overflow-x:auto; white-space:nowrap; }
+  }
+  @media print { body::before, body::after, .topbar { display:none; } body { background:#fff; } header.hero { color:#000; } .card { box-shadow:none; } }
+</style>
+<script src="data/summary.js"></script>
+</head>
+<body>
+<div class="topbar"><div class="in">
+  <span class="brand">Closed-account review route <span class="pill">Typical firm</span></span>
+  <nav aria-label="Sections"><a href="#dec">Decision</a><a href="#hid">Hidden figure</a><a href="#trend">Over time</a><a href="#voice">Ask for a review</a><a href="index.html">Customer page</a></nav>
+</div></div>
+<header class="hero">
+  <div class="kicker">Decision view &middot; Head of Financial Crime</div>
+  <h1>Should customers asking about a closed or frozen account go to a separate review lead?</h1>
+  <p class="lede">For the Board Risk Committee, which owns the decision. Every number on this page is read from one stored summary, <code>data/summary.json</code>, computed once from the full CFPB complaints file. <span id="asof"></span></p>
+  <p><button class="btn light" id="bigtext" aria-pressed="false">Larger text</button></p>
+  <div class="banner" role="note">
+    <strong>Typical firm.</strong> The bank here is a <strong>typical, unnamed US digital bank</strong>, not a real one.
+    Every figure describes <strong>complaints across all US banks and fintechs</strong> in the CFPB Consumer Complaint Database, not this bank's own record.
+    The review request form further down is a <strong>simulation</strong>: it stores what you type only in this browser.
+  </div>
+</header>
+
+<main>
+  <section class="card decision" aria-labelledby="dec">
+    <h2 id="dec">The decision</h2>
+    <p><strong>Proposal:</strong> a customer who asks about a closed or frozen account is routed to a <strong>financial crime review lead</strong> who did not make the original decision, instead of back to the investigator who closed it. The customer gets a reference number and a status with target times. The status never gives a reason.</p>
+    <p><strong>The review lead can:</strong> release the remaining balance once the review allows it, ask the customer for information, send the case back to a second investigator, or overturn the closure. <strong>While the review runs</strong>, the balance stays held, but the customer sees a date by which a decision on their money is due.</p>
+    <p><strong>What the evidence says</strong> <span class="tag inferred">inferred</span>: <span id="answer"></span></p>
+    <p><strong>Recommendation:</strong> approve a 90-day pilot of the separate review route, judged on the share of requests with a decision on the customer's money within 30 days, and on how often the review lead overturns a closure.</p>
+    <p><strong>Who decides:</strong> the Board Risk Committee. This page does not decide. <strong>Status:</strong> awaiting the committee.</p>
+    <p class="quiet"><strong>What would reverse it:</strong> if, in the bank's own records, most customers who ask about a closed account already get their money back within 30 days and the second review overturns almost none of the closures, the extra route adds cost without helping anyone.</p>
+  </section>
+
+  <section class="card" aria-labelledby="hid">
+    <h2 id="hid">The figure the current arrangement hides</h2>
+    <p>Today the board and customers see the <strong>on-time response rate</strong>. It is nearly perfect. It does not show whether customers got their money back.</p>
+    <div class="grid" id="hiddenStats"></div>
+    <div class="src" id="hiddenSrc"></div>
+    <h3>Who cannot see this today</h3>
+    <ul>
+      <li><strong>Customers:</strong> each one sees only their own case, and is not told why.</li>
+      <li><strong>Investigators:</strong> they see their own closures, not how many customers come back saying money is stuck.</li>
+      <li><strong>The board:</strong> it sees the on-time rate, which is the same (about 99%) for every kind of closing complaint.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="segs">
+    <h2 id="segs">Look at one group</h2>
+    <div class="seg" role="group" aria-label="Choose a group">
+      <button data-seg="all" aria-pressed="true">All firms</button>
+      <button data-seg="digital">App-first firms</button>
+      <button data-seg="others">Other firms</button>
+      <button data-seg="older">Older Americans</button>
+      <button data-seg="service">Servicemembers</button>
+    </div>
+    <div class="grid" id="segStats" style="margin-top:10px"></div>
+    <div class="src" id="segSrc"></div>
+  </section>
+
+  <section class="card" aria-labelledby="trend">
+    <h2 id="trend">Over time: the total misleads</h2>
+    <p>Closing-account complaints rose every year. But complaints about checking and savings accounts of every kind rose too. As a share, closing complaints have stayed between about 11% and 14%. <span class="tag observed">observed</span></p>
+    <div class="seg" role="group" aria-label="Choose measure">
+      <button data-m="n" aria-pressed="true">Number of closing complaints</button>
+      <button data-m="share">Share of all checking/savings complaints (%)</button>
+    </div>
+    <div class="bars" id="bars" aria-hidden="true"></div>
+    <div class="xl" id="xl" aria-hidden="true"></div>
+    <div class="table-wrap"><table id="yearTable" aria-label="Closing complaints by year"></table></div>
+    <div class="src">File: <code>complaints.csv</code> (CFPB). Filter: Product = "Checking or savings account" AND Issue = "Closing an account"; share = those rows ÷ all rows with Product = "Checking or savings account" in the same year. 2017 starts 24 April 2017 (when this product name began). 2026 runs to the last date in the file.</div>
+    <h3>Around the TD Bank guilty plea (10 October 2024)</h3>
+    <div class="table-wrap"><table id="eventTable"></table></div>
+    <p class="quiet">The raw count of "Company closed your account" complaints rose by half in the year after the plea, but per 1,000 checking and savings complaints it fell. The data cannot show whether fines cause closures. <span class="tag inferred">inferred</span></p>
+  </section>
+
+  <section class="card" aria-labelledby="wordsh">
+    <h2 id="wordsh">What customers wrote, and what keywords miss</h2>
+    <div class="grid" id="kwStats"></div>
+    <p>Customers closed for financial crime reasons are usually not told why, so many never write "fraud" or "AML". In a random sample of 30 stories <em>without</em> those words, 19 still described the bank closing or freezing the account with no reason given or "under review". The keyword slice is a segment only, never the main table. <span class="tag inferred">inferred</span></p>
+    <h3>In their own words <span class="tag claimed">claimed</span></h3>
+    <blockquote>"They simply tell me they have no timeline as to when I will get my money back." <span class="quiet">Complaint 7349148</span></blockquote>
+    <blockquote>"Not even caring when i said all my funds for bills and rent were through the account." <span class="quiet">Complaint 7577337</span></blockquote>
+    <blockquote>"I have been doing some international transactions with my money, because my home country is XXXX and I need to send money to my family over there." <span class="quiet">Complaint 7091016</span></blockquote>
+    <div class="src">Narratives: CFPB Consumer Complaint Database Narratives Archive (FOIA Reading Room), joined on Complaint ID. The CFPB stopped publishing new narratives on 14 August 2026, so stories cover complaints up to that date. Quotes are as published (the CFPB's "XXXX" masks personal details); no other personal details are shown.</div>
+  </section>
+
+  <section class="card" id="voice" aria-labelledby="vh">
+    <h2 id="vh">Ask for a review of a closed or frozen account <span class="tag simulated">simulation</span></h2>
+    <p class="banner"><strong>This is a simulation.</strong> Nothing is sent anywhere. What you type is stored only in this browser (localStorage) so you can see your reference and status. Do not type real personal details.</p>
+    <form id="vform">
+      <label for="what">What happened</label>
+      <select id="what" required>
+        <option value="">Choose one</option>
+        <option>My account was closed</option>
+        <option>My account is frozen or restricted</option>
+        <option>My account was closed and my money has not arrived</option>
+      </select>
+      <label>Is money you need held in the account? (tick any)</label>
+      <div class="checks">
+        <label><input type="checkbox" name="need" value="Rent or mortgage"> Rent or mortgage</label>
+        <label><input type="checkbox" name="need" value="Wages"> Wages</label>
+        <label><input type="checkbox" name="need" value="Benefits"> Benefits</label>
+        <label><input type="checkbox" name="need" value="Bills"> Bills</label>
+        <label><input type="checkbox" name="need" value="Money for family abroad"> Money for family abroad</label>
+      </div>
+      <label for="words">In your own words <span class="quiet">(for example, that your rent or wages are stuck)</span></label>
+      <textarea id="words" maxlength="1200" required></textarea>
+      <label for="contact">How should we reach you?</label>
+      <select id="contact"><option>In the app</option><option>Phone call</option><option>Letter</option></select>
+      <label for="lang">Language or help you need <span class="quiet">(optional)</span></label>
+      <input type="text" id="lang" placeholder="For example: Spanish, large print, someone to call me">
+      <p><button class="btn primary" type="submit">Send my request</button></p>
+    </form>
+    <div id="vresult" aria-live="polite"></div>
+    <h3>Already have a reference?</h3>
+    <form id="lookup"><input type="text" id="refin" placeholder="FCR-1234-ABCD" aria-label="Reference number"><button class="btn" type="submit">Check status</button></form>
+    <div id="lresult" aria-live="polite"></div>
+    <h3>Who reads it, and why</h3>
+    <ul>
+      <li><strong>A financial crime review lead</strong> who did not make the original decision. They can release funds once the review allows it, ask you for information, send the case to a second investigator, or overturn the closure.</li>
+      <li><strong>The complaints manager</strong>, who checks that the target times are met. They see your words and the status, not the investigation file.</li>
+      <li><strong>Not the investigator who closed the account.</strong> A person should not mark their own work, and a separate reader is the only route that does not depend on the first decision being right.</li>
+    </ul>
+    <p class="quiet">Why no reason is given: under US rules a bank must not reveal whether it has filed a suspicious activity report (31 CFR 1020.320(e)). That rule is about reasons. It says nothing to stop a bank telling you <em>when</em> a decision on your money is due, so this route shows dates.</p>
+  </section>
+
+  <section class="card" aria-labelledby="priv">
+    <h2 id="priv">Privacy and limits</h2>
+    <ul>
+      <li>No figure on this page is about fewer than 3 people. Groups are not split by state, ZIP code or company-year.</li>
+      <li>"Funds not received" is what the customer chose when complaining. It records what they said happened <span class="tag claimed">claimed</span>, not a verified fact.</li>
+      <li>The data cannot tell which closures were for financial crime reasons, or whether any closure was justified. Only a bank's own case records can.</li>
+      <li>People who complain to the CFPB are a self-selected group, spread across many firms. They stand in for, but are not, this bank's customers.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>Source: US Consumer Financial Protection Bureau, Consumer Complaint Database, <a href="https://files.consumerfinance.gov/ccdb/complaints.csv.zip">complaints.csv.zip</a>, downloaded 12 December 2026. "All complaint data we publish is freely available for anyone to use, analyze, and build on." (CFPB). Code and summary in this repository: <code>analysis/analysis.py</code>, <code>data/summary.json</code>.</p>
+  <p>Background photo: supplied by the project author, decorative only. <a href="index.html">Back to the customer page</a></p>
+</footer>
+
+<script>
+(function () {
+  const S = window.SUMMARY;
+  const $ = (id) => document.getElementById(id);
+  const p1 = (v) => Number(v).toFixed(1);
+  const fmt = (n) => (n === null || n === undefined) ? "fewer than 3 (hidden)" : Number(n).toLocaleString("en-US");
+  if (!S) { document.querySelector("main").insertAdjacentHTML("afterbegin", '<div class="card">The summary file did not load. Open this page from its github.io link.</div>'); return; }
+  const MAIN = 'Product = "Checking or savings account" AND Issue = "Closing an account"';
+  const FUNDS = "Funds not received from closed account";
+  $("asof").textContent = "Data: " + S.main.first_date + " to " + S.main.last_date + " (" + fmt(S.main.rows) + " complaints).";
+
+  const h = S.hidden.funds_not_received;
+  const dfF = S.digital_first.funds_seg, ofF = S.digital_first.others_funds_seg;
+  $("answer").textContent = "one in three closing-account complaints (" + p1(S.hidden.share_of_main_pct) + "%) says the money was not returned, yet " + p1(h.timely_pct) + "% of them were answered on time and only " + p1(h.money_relief_pct) + "% ended with money given back. For app-first firms like ours, money came back in " + p1(dfF.money_relief_pct) + "% of those complaints against " + p1(ofF.money_relief_pct) + "% elsewhere. A second reader with a date the customer can see is the change most likely to help; the bank's own records must confirm it first.";
+
+  function stat(num, lab, tag) { return '<div class="stat"><div class="num">' + num + '</div><div class="lab">' + lab + (tag ? ' <span class="tag ' + tag + '">' + tag + '</span>' : '') + '</div></div>'; }
+  $("hiddenStats").innerHTML =
+    stat(fmt(h.n), "of " + fmt(S.main.rows) + " closing-account complaints say money was not received from the closed account (" + p1(S.hidden.share_of_main_pct) + "%)", "claimed") +
+    stat(p1(h.timely_pct) + "%", "of those same complaints got an on-time response (" + fmt(h.timely_n) + ")", "observed") +
+    stat(p1(h.money_relief_pct) + "%", "of those same complaints ended with money given back: 'Closed with monetary relief' (" + fmt(h.money_relief_n) + ")", "observed");
+  $("hiddenSrc").innerHTML = "File: <code>complaints.csv</code> (CFPB, downloaded 12 Dec 2026). Filter: " + MAIN + ' AND Sub-issue = "' + FUNDS + '". Period: ' + S.main.first_date + " to " + S.main.last_date + '. On-time = "Timely response?" is Yes. Money given back = "Company response to consumer" is "Closed with monetary relief". Summary keys: <code>hidden.funds_not_received</code>.';
+
+  // segments
+  const segs = {
+    all: { label: "All firms", s: S.main.rows, seg: { n: S.main.rows, timely_pct: S.main.timely_pct, money_relief_pct: S.main.money_relief_pct }, funds: S.by_sub_issue[FUNDS].n, fpct: S.hidden.share_of_main_pct, closedpct: (100*S.main.sub_issue["Company closed your account"]/S.main.rows).toFixed(1), filter: MAIN, key: "main" },
+    digital: { label: "App-first firms", seg: S.digital_first.seg, funds: S.digital_first.mix[FUNDS].n, fpct: S.digital_first.mix[FUNDS].pct, closedpct: S.digital_first.mix["Company closed your account"].pct, filter: MAIN + " AND Company is one of the " + S.digital_first.firms.length + " app-first firms listed in analysis.py (my own classification)", key: "digital_first.seg" },
+    others: { label: "Other firms", seg: S.digital_first.others_seg, funds: S.digital_first.others_mix[FUNDS].n, fpct: S.digital_first.others_mix[FUNDS].pct, closedpct: S.digital_first.others_mix["Company closed your account"].pct, filter: MAIN + " AND Company is not in the app-first list", key: "digital_first.others_seg" },
+    older: { label: "Older Americans", seg: S.tags["Older American"].seg, funds: S.tags["Older American"].funds_n, fpct: S.tags["Older American"].funds_pct, closedpct: null, filter: MAIN + ' AND Tags contains "Older American" (includes rows tagged both)', key: "tags.Older American" },
+    service: { label: "Servicemembers", seg: S.tags["Servicemember"].seg, funds: S.tags["Servicemember"].funds_n, fpct: S.tags["Servicemember"].funds_pct, closedpct: null, filter: MAIN + ' AND Tags contains "Servicemember" (includes rows tagged both)', key: "tags.Servicemember" }
+  };
+  function showSeg(k) {
+    const g = segs[k];
+    let html = stat(fmt(g.seg.n), "closing-account complaints in this group", "observed") +
+      stat(p1(g.fpct) + "%", "say money was not received (" + fmt(g.funds) + ")", "claimed") +
+      stat(p1(g.seg.timely_pct) + "%", "answered on time", "observed") +
+      stat(p1(g.seg.money_relief_pct) + "%", "ended with money given back", "observed");
+    if (g.closedpct !== null) html += stat(p1(g.closedpct) + "%", "say the company closed the account", "claimed");
+    $("segStats").innerHTML = html;
+    $("segSrc").innerHTML = "Filter: " + g.filter + ". Summary key: <code>" + g.key + "</code>.";
+    document.querySelectorAll("[data-seg]").forEach(b => b.setAttribute("aria-pressed", b.dataset.seg === k));
+  }
+  document.querySelectorAll("[data-seg]").forEach(b => b.addEventListener("click", () => showSeg(b.dataset.seg)));
+  showSeg("all");
+
+  // trend
+  const Y = S.by_year;
+  function bars(m) {
+    const vals = Y.map(r => m === "n" ? r.n : r.closing_share_of_checking_pct);
+    const max = Math.max(...vals);
+    $("bars").innerHTML = Y.map((r, i) => '<div class="bar"><span class="v">' + (m === "n" ? fmt(vals[i]) : p1(vals[i])) + '</span><span class="b" style="height:' + (vals[i] / max * 85) + '%"></span></div>').join("");
+    $("xl").innerHTML = Y.map(r => "<span>" + r.year + "</span>").join("");
+    document.querySelectorAll("[data-m]").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === m));
+  }
+  document.querySelectorAll("[data-m]").forEach(b => b.addEventListener("click", () => bars(b.dataset.m)));
+  bars("n");
+  $("yearTable").innerHTML = "<tr><th>Year</th><th class=n>Closing complaints</th><th class=n>Funds not received</th><th class=n>All checking/savings</th><th class=n>Closing share</th><th class=n>On time</th></tr>" +
+    Y.map(r => "<tr><td>" + r.year + "</td><td class=n>" + fmt(r.n) + "</td><td class=n>" + fmt(r.funds) + "</td><td class=n>" + fmt(r.checking_all) + "</td><td class=n>" + p1(r.closing_share_of_checking_pct) + "%</td><td class=n>" + p1(r.timely_pct) + "%</td></tr>").join("");
+  const E = S.event_td_bank, a = "before_2023-10-10_to_2024-10-09", b = "after_2024-10-10_to_2025-10-09";
+  $("eventTable").innerHTML = "<tr><th></th><th class=n>12 months before</th><th class=n>12 months after</th></tr>" +
+    "<tr><td>'Company closed your account' complaints</td><td class=n>" + fmt(E.company_closed[a]) + "</td><td class=n>" + fmt(E.company_closed[b]) + "</td></tr>" +
+    "<tr><td>All checking/savings complaints</td><td class=n>" + fmt(E.checking_all[a]) + "</td><td class=n>" + fmt(E.checking_all[b]) + "</td></tr>" +
+    "<tr><td>'Company closed your account' per 1,000</td><td class=n>" + p1(E.company_closed_per_1000_checking[a]) + "</td><td class=n>" + p1(E.company_closed_per_1000_checking[b]) + "</td></tr>";
+
+  const K = S.keywords;
+  $("kwStats").innerHTML = stat(fmt(K.with_narrative), "of " + fmt(K.main_rows) + " complaints have a published story (" + p1(K.with_narrative_pct) + "%)", "observed") +
+    stat(fmt(K.aml_or_fraud), "stories use fraud or AML words (" + K.aml_or_fraud_pct_of_narratives + "% of stories)", "observed") +
+    stat(fmt(K.no_reason), "stories say no reason was given (" + K.no_reason_pct_of_narratives + "%)", "claimed") +
+    stat(fmt(K.no_reason_without_aml_or_fraud), "of those never mention fraud or AML", "observed");
+
+  // ---------- simulated voice route ----------
+  const STORE = "fcr_requests_v1";
+  const load = () => JSON.parse(localStorage.getItem(STORE) || "{}");
+  const save = (o) => localStorage.setItem(STORE, JSON.stringify(o));
+  function addDays(d, n) { const x = new Date(d); x.setDate(x.getDate() + n); return x; }
+  function addBusinessDays(d, n) { const x = new Date(d); while (n > 0) { x.setDate(x.getDate() + 1); if (x.getDay() % 6 !== 0) n--; } return x; }
+  const day = (d) => new Date(d).toLocaleDateString("en-US", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+  function newRef() { const c = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s = ""; for (let i = 0; i < 4; i++) s += c[Math.floor(Math.random() * c.length)]; return "FCR-" + String(Math.floor(1000 + Math.random() * 9000)) + "-" + s; }
+  const esc = (t) => String(t).replace(/[<>&"]/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c]));
+  function render(ref, r, el) {
+    const now = new Date(r.simNow || Date.now());
+    const due1 = addBusinessDays(r.created, 1), due2 = addBusinessDays(r.created, 5), due3 = addDays(r.created, 30), max = addDays(r.created, 60);
+    const st = r.status; // received | review | info | released
+    const steps = [
+      { k: "received", t: "Received", d: "Your request is logged. Target: confirmed by " + day(due1) + "." },
+      { k: "review", t: "Under review by a review lead", d: "A review lead who did not close your account has your request. Target: by " + day(due2) + "." },
+      { k: "released", t: "Decision on your money", d: "Target: by " + day(due3) + ". If the review needs longer, you will see a new date, never later than " + day(max) + "." }
+    ];
+    const order = { received: 0, review: 1, info: 1, released: 2 };
+    let html = '<p>Your reference: <span class="ref">' + ref + '</span> <span class="tag simulated">simulated</span></p><ol class="timeline">';
+    steps.forEach((s, i) => {
+      let cls = i < order[st] ? "done" : (i === order[st] ? "now" : "");
+      if (st === "released" && i === 2) cls = "done";
+      html += '<li class="' + cls + '"><strong>' + s.t + '</strong><br><span class="quiet">' + s.d + '</span></li>';
+    });
+    html += "</ol>";
+    if (st === "info") html += '<p><strong>The review lead has asked you for more information.</strong> Check your ' + r.contact.toLowerCase() + ' messages.</p>';
+    if (st === "released") html += '<p><strong>Funds released.</strong> Your remaining balance is being sent to you.</p>';
+    const late = (st === "received" && now > due2) || ((st === "review" || st === "info") && now > due3);
+    if (late) html += '<ol class="timeline"><li class="late"><strong>Overdue.</strong> The target date has passed, so your request has gone automatically to the Head of Financial Crime and the complaints manager. You will see this until someone acts.</li></ol>';
+    html += '<p class="quiet">Your words, as we received them: "' + esc(r.words) + '"' + (r.needs.length ? " · Money needed for: " + r.needs.join(", ") : "") + (r.lang ? " · Help asked for: " + esc(r.lang) : "") + '. Statuses never give a reason for a closure.</p>';
+    html += '<details><summary>Staff side of the simulation (try what the review lead can do)</summary><p class="quiet">In a real bank only the review lead and the complaints manager could press these.</p>' +
+      '<button class="btn" data-act="review" data-ref="' + ref + '">Review lead picks it up</button>' +
+      '<button class="btn" data-act="info" data-ref="' + ref + '">Ask customer for information</button>' +
+      '<button class="btn" data-act="released" data-ref="' + ref + '">Release funds</button>' +
+      '<button class="btn" data-act="late" data-ref="' + ref + '">Jump 31 days ahead (nobody acted)</button></details>';
+    el.innerHTML = html;
+    el.querySelectorAll("[data-act]").forEach(btn => btn.addEventListener("click", () => {
+      const all = load(), x = all[btn.dataset.ref];
+      if (btn.dataset.act === "late") x.simNow = addDays(Date.now(), 31).toISOString(); else x.status = btn.dataset.act;
+      all[btn.dataset.ref] = x; save(all); render(btn.dataset.ref, x, el);
+    }));
+  }
+  $("vform").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const r = { created: new Date().toISOString(), what: $("what").value, words: $("words").value.trim(), contact: $("contact").value, lang: $("lang").value.trim(),
+      needs: [...document.querySelectorAll('input[name=need]:checked')].map(x => x.value), status: "received" };
+    if (!r.what || !r.words) return;
+    const ref = newRef(), all = load(); all[ref] = r; save(all);
+    render(ref, r, $("vresult")); e.target.reset();
+  });
+  $("lookup").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const ref = $("refin").value.trim().toUpperCase(), r = load()[ref];
+    if (r) render(ref, r, $("lresult")); else $("lresult").innerHTML = "<p>No request with that reference in this browser. (The simulation only remembers requests made on this device.)</p>";
+  });
+  $("bigtext").addEventListener("click", (e) => { const on = document.body.classList.toggle("big"); e.target.setAttribute("aria-pressed", on); });
+})();
+</script>
+</body>
+</html>

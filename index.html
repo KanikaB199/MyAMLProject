@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>If your account is closed or frozen: a proposed review route</title>
+<style>
+  :root { --ink:#16202c; --muted:#3f4a57; --accent:#1d4f91; --navy:#0e1f35; --gold:#f3c969; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:"Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", sans-serif; color:var(--ink); line-height:1.55; font-size:18px; background:var(--navy); }
+  body::before { content:""; position:fixed; inset:0; z-index:-2; background:url("assets/background.jpg") center/cover no-repeat; }
+  body::after { content:""; position:fixed; inset:0; z-index:-1; background:linear-gradient(180deg, rgba(14,31,53,.80) 0%, rgba(14,31,53,.55) 50%, rgba(14,31,53,.85) 100%); }
+  .topbar { background:rgba(14,31,53,.88); border-bottom:1px solid rgba(255,255,255,.12); }
+  .topbar .in { max-width:1000px; margin:0 auto; padding:10px 18px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; color:#fff; }
+  .brand { font-weight:700; }
+  .pill { display:inline-block; font-size:.68em; font-weight:700; letter-spacing:.6px; text-transform:uppercase; padding:2px 8px; border-radius:20px; background:var(--gold); color:#3b2a00; margin-left:6px; vertical-align:middle; }
+  .topbar a { color:#dbe6f3; font-size:.88em; }
+  main { max-width:1000px; margin:0 auto; padding:18px; }
+  .hero { color:#fff; padding:40px 0 10px; }
+  .kicker { text-transform:uppercase; letter-spacing:1.2px; font-size:.75em; color:var(--gold); font-weight:700; }
+  h1 { font-size:2.3em; line-height:1.15; margin:.3em 0 .4em; max-width:800px; text-shadow:0 2px 14px rgba(0,0,0,.4); }
+  .hero p { color:#e3ebf5; max-width:720px; }
+  .banner { background:#fff7e8; border:1px solid #f0c48a; border-left:5px solid #e0a43a; border-radius:10px; padding:10px 14px; font-size:.86em; color:#3d2c0c; margin:18px 0 6px; }
+  .claims { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px,1fr)); gap:16px; margin:22px 0; }
+  .claim { background:rgba(255,255,255,.70); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); border:1px solid rgba(255,255,255,.55); border-radius:14px; padding:20px; border-top:5px solid var(--accent); box-shadow:0 10px 30px rgba(5,15,30,.3); display:flex; flex-direction:column; }
+  .claim .num { font-size:2.3em; font-weight:800; color:var(--navy); line-height:1.05; font-variant-numeric:tabular-nums; }
+  .claim .txt { margin:8px 0 10px; }
+  .src { font-size:.74em; color:var(--muted); margin-top:auto; padding-top:10px; border-top:1px solid rgba(22,32,44,.15); word-break:break-word; }
+  .panel { background:rgba(255,255,255,.70); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); border:1px solid rgba(255,255,255,.55); border-radius:14px; padding:20px 22px; box-shadow:0 10px 30px rgba(5,15,30,.3); }
+  .panel p:first-child { margin-top:0; }
+  .cta { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; padding:13px 20px; border-radius:999px; font-weight:700; margin:6px 8px 6px 0; }
+  .cta:hover { background:#163e73; }
+  .cta.alt { background:#fff; color:var(--accent); border:2px solid var(--accent); }
+  a:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+  .quiet { color:var(--muted); font-size:.88em; }
+  footer { max-width:1000px; margin:0 auto; padding:6px 18px 30px; color:#d5dfeb; font-size:.82em; }
+  footer a { color:#fff; }
+  @media (max-width:520px) { body { font-size:16px; } .hero { padding-top:22px; } h1 { font-size:1.6em; } .claim .num { font-size:1.9em; } }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="in">
+  <span class="brand">Closed-account review route <span class="pill">Typical firm</span></span>
+  <a href="app.html">Decision view and sources</a>
+</div></div>
+<main>
+  <section class="hero">
+    <div class="kicker">For customers &middot; proposal awaiting the board</div>
+    <h1>If your account is closed or frozen, you should be able to see what happens to your money.</h1>
+    <p>We are proposing a new route. If you ask about a closed or frozen account, a review lead who did not make the original decision reads your request. You get a reference number and dates you can check. You can tell us in your own words what the money is for, such as rent or wages.</p>
+    <div class="banner"><strong>Typical firm, proposal only.</strong> This page is for customers of a <strong>typical, unnamed US digital bank</strong> (not a real bank). It describes a change the bank's board has not yet decided. The figures below are about complaints across all US banks and fintechs, not this bank.</div>
+  </section>
+
+  <section class="claims" aria-label="Three facts">
+    <div class="claim">
+      <div class="num">18,162</div>
+      <div class="txt">complaints to the US Consumer Financial Protection Bureau, from April 2017 to December 2026, say money was not received from a closed checking or savings account.</div>
+      <div class="src">Source: CFPB Consumer Complaint Database, complaints.csv, downloaded 12 Dec 2026. Filter: Product = "Checking or savings account", Issue = "Closing an account", Sub-issue = "Funds not received from closed account". This is what customers reported; the CFPB does not verify it.</div>
+    </div>
+    <div class="claim">
+      <div class="num">99.1%</div>
+      <div class="txt">of those complaints got a reply from the company on time.</div>
+      <div class="src">Same source and filter; "Timely response?" = Yes (17,992 of 18,162).</div>
+    </div>
+    <div class="claim">
+      <div class="num">15.5%</div>
+      <div class="txt">of those complaints ended with the company giving money back.</div>
+      <div class="src">Same source and filter; "Company response to consumer" = "Closed with monetary relief" (2,820 of 18,162).</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <p>An on-time reply is not the same as getting your money. That is why the proposed route shows you dates, not just a reply.</p>
+    <p>
+      <a class="cta" href="app.html#voice">Try the review request (simulation)</a>
+      <a class="cta alt" href="mailto:review@typicalbank.example?subject=Closed%20or%20frozen%20account%20review%20route">Tell us what you think</a>
+    </p>
+    <p class="quiet">The review request is a simulation: it keeps what you type only in your own browser. The email address is invented for this project. See how the figures were worked out in the <a href="app.html">decision view</a>.</p>
+  </section>
+</main>
+<footer>Background photo: supplied by the project author, decorative only.</footer>
+</body>
+</html>
