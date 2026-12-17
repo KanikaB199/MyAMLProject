@@ -1,0 +1,430 @@
+{
+ "main": {
+  "rows": 54359,
+  "first_date": "2017-04-24",
+  "last_date": "2026-12-11",
+  "timely_pct": 99.0,
+  "money_relief_pct": 12.3,
+  "sub_issue": {
+   "Company closed your account": 24294,
+   "Funds not received from closed account": 18162,
+   "Can't close your account": 10088,
+   "Fees charged for closing account": 1815
+  }
+ },
+ "by_sub_issue": {
+  "Company closed your account": {
+   "n": 24294,
+   "timely_n": 24050,
+   "timely_pct": 99.0,
+   "money_relief_n": 2115,
+   "money_relief_pct": 8.7,
+   "explanation_only_pct": 83.7
+  },
+  "Funds not received from closed account": {
+   "n": 18162,
+   "timely_n": 17992,
+   "timely_pct": 99.1,
+   "money_relief_n": 2820,
+   "money_relief_pct": 15.5,
+   "explanation_only_pct": 76.7
+  },
+  "Can't close your account": {
+   "n": 10088,
+   "timely_n": 9995,
+   "timely_pct": 99.1,
+   "money_relief_n": 1298,
+   "money_relief_pct": 12.9,
+   "explanation_only_pct": 74.7
+  },
+  "Fees charged for closing account": {
+   "n": 1815,
+   "timely_n": 1798,
+   "timely_pct": 99.1,
+   "money_relief_n": 431,
+   "money_relief_pct": 23.7,
+   "explanation_only_pct": 70.4
+  }
+ },
+ "hidden": {
+  "funds_not_received": {
+   "n": 18162,
+   "timely_n": 17992,
+   "timely_pct": 99.1,
+   "money_relief_n": 2820,
+   "money_relief_pct": 15.5,
+   "explanation_only_pct": 76.7
+  },
+  "share_of_main_pct": 33.4,
+  "filter": "Product = 'Checking or savings account' AND Issue = 'Closing an account' AND Sub-issue = 'Funds not received from closed account'",
+  "label": "claimed (the customer chose this sub-issue)"
+ },
+ "by_year": [
+  {
+   "year": "2017",
+   "n": 1385,
+   "funds": 273,
+   "closed": 670,
+   "checking_all": 12763,
+   "closing_share_of_checking_pct": 10.9,
+   "timely_pct": 99.1
+  },
+  {
+   "year": "2018",
+   "n": 2256,
+   "funds": 543,
+   "closed": 1078,
+   "checking_all": 21207,
+   "closing_share_of_checking_pct": 10.6,
+   "timely_pct": 99.3
+  },
+  {
+   "year": "2019",
+   "n": 2483,
+   "funds": 643,
+   "closed": 1081,
+   "checking_all": 21734,
+   "closing_share_of_checking_pct": 11.4,
+   "timely_pct": 98.6
+  },
+  {
+   "year": "2020",
+   "n": 3408,
+   "funds": 1124,
+   "closed": 1391,
+   "checking_all": 24238,
+   "closing_share_of_checking_pct": 14.1,
+   "timely_pct": 99.4
+  },
+  {
+   "year": "2021",
+   "n": 4045,
+   "funds": 1316,
+   "closed": 1616,
+   "checking_all": 29556,
+   "closing_share_of_checking_pct": 13.7,
+   "timely_pct": 98.6
+  },
+  {
+   "year": "2022",
+   "n": 4902,
+   "funds": 1610,
+   "closed": 1915,
+   "checking_all": 37582,
+   "closing_share_of_checking_pct": 13.0,
+   "timely_pct": 98.4
+  },
+  {
+   "year": "2023",
+   "n": 6732,
+   "funds": 2266,
+   "closed": 2982,
+   "checking_all": 49873,
+   "closing_share_of_checking_pct": 13.5,
+   "timely_pct": 99.0
+  },
+  {
+   "year": "2024",
+   "n": 7466,
+   "funds": 2779,
+   "closed": 3148,
+   "checking_all": 52821,
+   "closing_share_of_checking_pct": 14.1,
+   "timely_pct": 99.2
+  },
+  {
+   "year": "2025",
+   "n": 10178,
+   "funds": 3466,
+   "closed": 5040,
+   "checking_all": 84195,
+   "closing_share_of_checking_pct": 12.1,
+   "timely_pct": 99.1
+  },
+  {
+   "year": "2026",
+   "n": 11504,
+   "funds": 4142,
+   "closed": 5373,
+   "checking_all": 87228,
+   "closing_share_of_checking_pct": 13.2,
+   "timely_pct": 99.2
+  }
+ ],
+ "note_misleading_avg": "Timely response is near 100% in every sub-issue, so it cannot show whether customers got their money.",
+ "digital_first": {
+  "firms": [
+   "Chime Financial Inc",
+   "Block, Inc.",
+   "SOFI TECHNOLOGIES, INC.",
+   "Paypal Holdings, Inc",
+   "ROBINHOOD MARKETS INC.",
+   "TransferWise Ltd",
+   "FinCo Services Inc DBA Current",
+   "Mercury Technologies, Inc.",
+   "MoneyLion Inc.",
+   "Albert Corporation",
+   "Dave Operating, LLC",
+   "Revolut Technologies Inc.",
+   "Acorns Grow Incorporated",
+   "N26 Inc.",
+   "Coinbase, Inc.",
+   "Novo Platform Inc.",
+   "Branch Messenger, Inc."
+  ],
+  "n": 7102,
+  "share_of_main_pct": 13.1,
+  "mix": {
+   "Company closed your account": {
+    "n": 3662,
+    "pct": 51.6
+   },
+   "Funds not received from closed account": {
+    "n": 2375,
+    "pct": 33.4
+   },
+   "Can't close your account": {
+    "n": 1018,
+    "pct": 14.3
+   },
+   "Fees charged for closing account": {
+    "n": 47,
+    "pct": 0.7
+   }
+  },
+  "others_mix": {
+   "Company closed your account": {
+    "n": 20632,
+    "pct": 43.7
+   },
+   "Funds not received from closed account": {
+    "n": 15787,
+    "pct": 33.4
+   },
+   "Can't close your account": {
+    "n": 9070,
+    "pct": 19.2
+   },
+   "Fees charged for closing account": {
+    "n": 1768,
+    "pct": 3.7
+   }
+  },
+  "seg": {
+   "n": 7102,
+   "timely_n": 6958,
+   "timely_pct": 98.0,
+   "money_relief_n": 373,
+   "money_relief_pct": 5.3,
+   "explanation_only_pct": 89.8
+  },
+  "others_seg": {
+   "n": 47257,
+   "timely_n": 46877,
+   "timely_pct": 99.2,
+   "money_relief_n": 6291,
+   "money_relief_pct": 13.3,
+   "explanation_only_pct": 77.7
+  },
+  "by_year": {
+   "2017": 6,
+   "2018": 10,
+   "2019": 32,
+   "2020": 164,
+   "2021": 400,
+   "2022": 423,
+   "2023": 738,
+   "2024": 897,
+   "2025": 2013,
+   "2026": 2419
+  },
+  "funds_seg": {
+   "n": 2375,
+   "timely_n": 2329,
+   "timely_pct": 98.1,
+   "money_relief_n": 190,
+   "money_relief_pct": 8.0,
+   "explanation_only_pct": 87.7
+  },
+  "others_funds_seg": {
+   "n": 15787,
+   "timely_n": 15663,
+   "timely_pct": 99.2,
+   "money_relief_n": 2630,
+   "money_relief_pct": 16.7,
+   "explanation_only_pct": 75.1
+  }
+ },
+ "tags": {
+  "Older American": {
+   "n": 4515,
+   "funds_n": 1594,
+   "funds_pct": 35.3,
+   "seg": {
+    "n": 4515,
+    "timely_n": 4477,
+    "timely_pct": 99.2,
+    "money_relief_n": 603,
+    "money_relief_pct": 13.4,
+    "explanation_only_pct": 78.8
+   }
+  },
+  "Servicemember": {
+   "n": 4772,
+   "funds_n": 1445,
+   "funds_pct": 30.3,
+   "seg": {
+    "n": 4772,
+    "timely_n": 4726,
+    "timely_pct": 99.0,
+    "money_relief_n": 507,
+    "money_relief_pct": 10.6,
+    "explanation_only_pct": 80.7
+   }
+  },
+  "No tag": {
+   "n": 46011,
+   "funds_n": 15440,
+   "funds_pct": 33.6,
+   "seg": {
+    "n": 46011,
+    "timely_n": 45566,
+    "timely_pct": 99.0,
+    "money_relief_n": 5667,
+    "money_relief_pct": 12.3,
+    "explanation_only_pct": 79.2
+   }
+  }
+ },
+ "keywords": {
+  "main_rows": 54359,
+  "with_narrative": 26194,
+  "with_narrative_pct": 48.2,
+  "aml_terms": 950,
+  "fraud": 6417,
+  "aml_or_fraud": 6965,
+  "aml_or_fraud_pct_of_narratives": 26.6,
+  "aml_or_fraud_pct_of_main": 12.8,
+  "no_reason": 4643,
+  "no_reason_pct_of_narratives": 17.7,
+  "no_reason_without_aml_or_fraud": 3367,
+  "by_sub_issue": {
+   "Company closed your account": {
+    "narratives": 11267,
+    "aml_or_fraud": 3573,
+    "no_reason": 2962
+   },
+   "Funds not received from closed account": {
+    "narratives": 9081,
+    "aml_or_fraud": 2169,
+    "no_reason": 1376
+   },
+   "Can't close your account": {
+    "narratives": 4883,
+    "aml_or_fraud": 1095,
+    "no_reason": 250
+   },
+   "Fees charged for closing account": {
+    "narratives": 963,
+    "aml_or_fraud": 128,
+    "no_reason": 55
+   }
+  },
+  "regex_aml": "\\b(aml|anti[- ]money|money launder\\w*|bsa|bank secrecy|suspicious activit\\w*|kyc|know your customer|financial crimes?|compliance (review|team|department|reasons?)|risk (review|team|department|assessment))\\b",
+  "regex_fraud": "\\bfraud\\w*\\b",
+  "regex_no_reason": "(no (reason|explanation)|without (any |an |a )?(reason|explanation|warning|notice)|(won'?t|wouldn'?t|will not|would not|refused? to|refuses to|can'?t|cannot|couldn'?t|could not|unable to|did not|didn'?t|never) (tell|give|explain|provide|say|disclose)[^.]{0,40}\\b(why|reason))"
+ },
+ "event_td_bank": {
+  "main": {
+   "before_2023-10-10_to_2024-10-09": 7219,
+   "after_2024-10-10_to_2025-10-09": 9505,
+   "prior_year_2022-10-10_to_2023-10-09": 6364
+  },
+  "company_closed": {
+   "before_2023-10-10_to_2024-10-09": 3050,
+   "after_2024-10-10_to_2025-10-09": 4591,
+   "prior_year_2022-10-10_to_2023-10-09": 2770
+  },
+  "funds": {
+   "before_2023-10-10_to_2024-10-09": 2700,
+   "after_2024-10-10_to_2025-10-09": 3253,
+   "prior_year_2022-10-10_to_2023-10-09": 2082
+  },
+  "checking_all": {
+   "prior_year_2022-10-10_to_2023-10-09": 48355,
+   "before_2023-10-10_to_2024-10-09": 50001,
+   "after_2024-10-10_to_2025-10-09": 79344
+  },
+  "company_closed_per_1000_checking": {
+   "prior_year_2022-10-10_to_2023-10-09": 57.3,
+   "before_2023-10-10_to_2024-10-09": 61.0,
+   "after_2024-10-10_to_2025-10-09": 57.9
+  },
+  "main_per_1000_checking": {
+   "prior_year_2022-10-10_to_2023-10-09": 131.6,
+   "before_2023-10-10_to_2024-10-09": 144.4,
+   "after_2024-10-10_to_2025-10-09": 119.8
+  },
+  "funds_per_1000_checking": {
+   "prior_year_2022-10-10_to_2023-10-09": 43.1,
+   "before_2023-10-10_to_2024-10-09": 54.0,
+   "after_2024-10-10_to_2025-10-09": 41.0
+  },
+  "event": "TD Bank guilty plea to Bank Secrecy Act and money laundering conspiracy charges, 10 Oct 2024 (US Department of Justice)"
+ },
+ "public_response": {
+  "(none)": 28539,
+  "Company has responded to the consumer and the CFPB and chooses not to provide a public response": 23857,
+  "Company believes it acted appropriately as authorized by contract or law": 1699,
+  "Company believes the complaint provided an opportunity to answer consumer's questions": 127,
+  "Company believes complaint represents an opportunity for improvement to better serve consumers": 56,
+  "Company believes complaint is the result of an isolated error": 42,
+  "Company believes complaint caused principally by actions of third party outside the control or direction of the company": 13,
+  "Company believes the complaint is the result of a misunderstanding": 13,
+  "Company disputes the facts presented in the complaint": 7,
+  "Company can't verify or dispute the facts in the complaint": 6
+ },
+ "public_response_acted_appropriately_by_outcome": {
+  "Closed with explanation": 1441,
+  "Closed with non-monetary relief": 177,
+  "Closed with monetary relief": 81
+ },
+ "older_product_excluded": {
+  "rows": 37959,
+  "first": "2012-03-01",
+  "last": "2017-04-22",
+  "sub_issue": {
+   "(none)": 37959
+  }
+ },
+ "prep": [
+  {
+   "step": "Full CFPB file, every row read",
+   "rows": 19836189,
+   "columns": 15
+  },
+  {
+   "step": "Product = 'Checking or savings account' (all issues)",
+   "rows": 421197
+  },
+  {
+   "step": "... and Issue = 'Closing an account'  (MAIN TABLE)",
+   "rows": 54359
+  },
+  {
+   "step": "Not included: Product = 'Bank account or service', Issue = 'Account opening, closing, or management' (2011-2017 product name; mixes opening, closing and management)",
+   "rows": 37959
+  },
+  {
+   "step": "Main table rows with a published consumer narrative (FOIA archive, complaints to 14 Aug 2026)",
+   "rows": 26194
+  }
+ ],
+ "source": {
+  "dataset": "Consumer Complaint Database",
+  "publisher": "US Consumer Financial Protection Bureau",
+  "file": "https://files.consumerfinance.gov/ccdb/complaints.csv.zip",
+  "narratives": "https://www.consumerfinance.gov/foia-requests/foia-electronic-reading-room/cfpb-consumer-complaint-database-narratives-archive/",
+  "narrative_archive_rows_read": 17533918
+ }
+}
