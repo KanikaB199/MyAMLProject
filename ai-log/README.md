@@ -2,9 +2,7 @@
 
 **AI tool used:** Claude (Anthropic), in one Claude project, from 8 December 2026 (topic and proposal) and 12 December 2026 onward (analysis, build, drafting).
 
-**Link to the AI sessions:** https://claude.ai/code/project/chan_01BdZDuKLf13ZDWUBM7rk9LL
-
-This link is private to my Claude account, so a marker may not be able to open it. The evidence of what the AI did is therefore kept in this repository as well:
+**Evidence of the AI sessions:** screenshots of the key chats, where I asked the important questions, are included with the submission. The rest of the evidence of what the AI did is kept in this repository:
 
 - `build-prompts.md` (this folder): each request I gave the AI for the build, what it changed, and how I checked it.
 - `../analysis/outputs/`: every output the AI's code produced, including the independent checks (`check_cfpb_api.txt`, `check_independent_output.txt`) and the hand-check sample.

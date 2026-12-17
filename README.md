@@ -10,7 +10,7 @@
 - `tests/test_build.py` — the six build tests (opens app.html in Chrome); results in `tests/test_results.md`.
 - `assets/background.jpg` — background photo (supplied by the author, decorative).
 - `screenshots/` — the pages at desktop and phone width (14 Dec 2026).
-- `ai-log/` — AI sessions: https://claude.ai/code/project/chan_01BdZDuKLf13ZDWUBM7rk9LL (private link) and a summary of every build request.
+- `ai-log/` — a summary of every build request given to the AI. Screenshots of the key AI chats are included with the submission.
 - `dead-ends/` — approaches abandoned.
 
 ## Get the data (too large for this repository)
