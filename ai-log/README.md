@@ -7,6 +7,7 @@
 | Screenshot | What it shows |
 | --- | --- |
 | `Struggle1_SS.png` | 12 Dec 2026: the AI could not read my proposal feedback from the link, so I pasted it in myself |
+| `Struggle_with_link.png` | I asked why the AI could not read my feedback from the proposal link and why I had to screenshot every part: the feedback is private to my sign-in |
 | `Struggle1_approval.png` | Typing "I approve" in chat did not work; I had to approve the AI's access to the CFPB, FCA and US rules websites on a card in the thread |
 | `Struggle_with_Github_file_uploading.png` | GitHub Copilot suggested a commit message for my Hunch; I replaced it with my own |
 | `File_sorting.png` | 14 Dec 2026: I asked why there were so many files and which ones I had to submit |
