@@ -10,7 +10,7 @@
 - `tests/test_build.py` — the six build tests (opens app.html in Chrome); results in `tests/test_results.md`.
 - `assets/background.jpg` — background photo (supplied by the author, decorative).
 - `screenshots/` — the pages at desktop and phone width (14 Dec 2026).
-- `ai-log/` — a summary of every build request given to the AI. Screenshots of the key AI chats are included with the submission.
+- `ai-log/` — a summary of every build request given to the AI. Screenshots of the key AI chats are in `ai-log/screenshots/`.
 - `dead-ends/` — approaches abandoned.
 
 ## Get the data (too large for this repository)
