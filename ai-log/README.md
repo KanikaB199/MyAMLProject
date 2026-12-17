@@ -10,6 +10,7 @@
 | `Struggle1_approval.png` | Typing "I approve" in chat did not work; I had to approve the AI's access to the CFPB, FCA and US rules websites on a card in the thread |
 | `Struggle_with_Github_file_uploading.png` | GitHub Copilot suggested a commit message for my Hunch; I replaced it with my own |
 | `File_sorting.png` | 14 Dec 2026: I asked why there were so many files and which ones I had to submit |
+| `Struggle3_too_many_files.png` | 14 Dec 2026: the full answer to my question about which files to submit and which to fill in myself |
 | `Github_help.png` | I asked for step-by-step GitHub upload instructions after committing my Hunch |
 | `AI_error.png` | The build tests found a display error (8% shown instead of 8.0%), which was fixed and retested |
 
