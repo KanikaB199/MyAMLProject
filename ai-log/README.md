@@ -9,9 +9,9 @@
 | `Struggle1_SS.png` | 12 Dec 2026: the AI could not read my proposal feedback from the link, so I pasted it in myself |
 | `Struggle1_approval.png` | Typing "I approve" in chat did not work; I had to approve the AI's access to the CFPB, FCA and US rules websites on a card in the thread |
 | `Struggle_with_Github_file_uploading.png` | GitHub Copilot suggested a commit message for my Hunch; I replaced it with my own |
-| `File_sorting.png` | 14 Dec 2026: I asked why there were so many files and which ones I had to submit, check and fill in |
+| `File_sorting.png` | 14 Dec 2026: I asked why there were so many files and which ones I had to submit |
 | `Github_help.png` | I asked for step-by-step GitHub upload instructions after committing my Hunch |
-| `AI_error.png` | I asked the AI to check the test log against the brief; its tests found a display error (8% instead of 8.0%), which was fixed and retested |
+| `AI_error.png` | The build tests found a display error (8% shown instead of 8.0%), which was fixed and retested |
 
 The rest of the evidence of what the AI did is kept in this repository:
 
