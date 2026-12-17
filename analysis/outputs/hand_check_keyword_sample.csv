@@ -1,4 +1,4 @@
-group,n,Complaint ID,Sub-issue,first_read_label,K_confirms_label
+group,n,Complaint ID,Sub-issue,first_read_label,my_confirmed_label
 matched (fraud/AML words),1,9034643,Company closed your account,Y,Y
 matched (fraud/AML words),2,4266355,Company closed your account,Y,Y
 matched (fraud/AML words),3,4848289,Funds not received from closed account,N,N
